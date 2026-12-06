@@ -312,8 +312,11 @@ Xilinx decoder; `"lite lite_lutram"` runs without one.
 * [x] RTL bit-exact to the model on xsim (L = 44: seeds 11 and 12, 24 frames each, gaps
       0/30/50/90, 8 runs, 23,708 / 26,697 outputs per run; L = 8/36/48 also; a flipped expected
       bit is caught)
-* [ ] RTL bit-exact on Verilator (`tb/run_vlt.sh`): runs in this repository's CI
-      (`.github/workflows/ci.yml`), L = 44, 8, 36, 48
+* [x] RTL bit-exact on Verilator 5.020 in this repository's CI (`.github/workflows/ci.yml`):
+      L = 44 seeds 11/12/13, 60 frames each, gaps 0/50/90; L = 8, 36, 48 seed 11; 18 runs,
+      0 errors
+* [x] `tb/run_xsim.py` from this repository: RTL 8/8 runs and the Zynq-7020 routed netlist
+      6/6 runs bit-exact (2026-12-06)
 * [x] openofdm_rx regression (openwifi-hw, xsim) with `viterbi_lite`: 7/7 PASS (openofdm_rx also
       passed with a decoder latency of 244 inputs)
 * [x] PER against the Xilinx core in openofdm_rx, same frames and noise (above)
