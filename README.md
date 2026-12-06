@@ -341,3 +341,10 @@ Xilinx decoder; `"lite lite_lutram"` runs without one.
 * [ ] why `viterbi_lite` decodes more frames than the Xilinx core in simulation (traceback
       depth, or latency in openofdm_rx's HT path?); not visible on hardware
 * [x] licence: Apache-2.0, copyright Leo Zhang (`LICENSE`, SPDX headers in every source file)
+
+## Contact
+
+Leo Zhang, PhD · BitExact Labs · leo@bitexactlabs.com
+
+Project page: <https://bitexactlabs.com/viterbi>. Questions about using `viterbi_lite` in your
+openwifi build, or about other FPGA decoder work, are welcome.
