@@ -1,0 +1,26 @@
+name: ci
+# Model self-check, then RTL bit-exact against the model on Verilator (tb/run_vlt.sh).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  bit-exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator python3-numpy
+          verilator --version
+      - name: model self-check
+        run: python3 model/test_vl_ref.py
+      - name: RTL == model (Verilator, L = 44, seeds 11 12 13, gaps 0/50/90)
+        run: bash tb/run_vlt.sh 60 "11 12 13"
+      - name: RTL == model, other block lengths
+        run: |
+          for L in 8 36 48; do
+            VL_BUILD=build/vlt_L$L VL_L=$L bash tb/run_vlt.sh 20 "11"
+          done
